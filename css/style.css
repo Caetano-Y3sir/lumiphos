@@ -1,0 +1,457 @@
+@import url('https://fonts.googleapis.com/css2?family=Vampiro+One&display=swap');
+@import url('https://fonts.cdnfonts.com/css/arco');
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+.row::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+.row {
+  margin-top: 8rem;
+}
+
+[class*="col-"] {
+  float: left;
+  padding: 15px;
+}
+
+body {
+  background-color: #664e9b;
+  margin: 0;
+  height: 100%;
+  color: #fff;
+}
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  padding: 20px 5%;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0), #0c012c91);
+  position: fixed;
+  color: #fff;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-placeholder {
+  width: auto;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: row;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu>li {
+  margin: 0 1rem;
+  overflow: hidden;
+}
+
+.menu-button-container {
+  display: none;
+  height: 100%;
+  width: 30px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#menu-toggle {
+  display: none;
+}
+
+.menu-button,
+.menu-button::before,
+.menu-button::after {
+  /*display: block;*/
+  background-color: #fff;
+  position: absolute;
+  height: 4px;
+  width: 30px;
+  transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
+  border-radius: 2px;
+}
+
+.menu-button::before {
+  content: '';
+  margin-top: -8px;
+}
+
+.menu-button::after {
+  content: '';
+  margin-top: 8px;
+}
+
+#menu-toggle:checked+.menu-button-container .menu-button::before {
+  margin-top: 0px;
+  transform: rotate(405deg);
+}
+
+#menu-toggle:checked+.menu-button-container .menu-button {
+  background: rgba(250, 5, 5, 0);
+}
+
+#menu-toggle:checked+.menu-button-container .menu-button::after {
+  margin-top: 0px;
+  transform: rotate(-405deg);
+}
+
+@media (max-width: 700px) {
+  .menu-button-container {
+    display: flex;
+  }
+
+  .menu {
+    position: absolute;
+    top: 0;
+    margin-top: 50px;
+    left: 0;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #menu-toggle~.menu li {
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    transition: height 400ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  #menu-toggle:checked~.menu li {
+    height: 2.5em;
+    padding: 0.5em;
+    transition: height 400ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  #menu-toggle:checked~.menu .pri {
+    margin-top: 2rem;
+  }
+
+  .menu>li {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0.5em 0;
+    width: 100%;
+    color: white;
+    background-color: #2222222c;
+  }
+
+  .menu>li:not(:last-child) {
+    border-bottom: 1px solid #444;
+  }
+}
+
+.btn {
+  display: inline-block;
+  position: relative;
+  text-decoration: none;
+  color: #e0e0e0;
+  font-weight: 600;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.btn:hover {
+  color: #dda42c;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: #dda42c;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.btn:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-mm {
+  position: relative;
+  text-decoration: none;
+  color: #fff;
+  display: inline-block;
+  padding: 6px 15px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.5s ease;
+  background-color: #ca3c3c;
+  border-radius: 1rem;
+}
+
+.btn-mm:hover {
+  color: #fff;
+  background-color: #46b4d9;
+  cursor: pointer;
+}
+
+.logo-mm {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 1rem #ffffff);
+}
+
+p {
+  margin: 1rem;
+}
+
+.mm-desc {
+  margin: 1rem;
+  font-family: 'Arco', sans-serif;
+}
+
+.classes {
+  width: 100%;
+  height: auto;
+}
+
+.aside {
+  width: 100%;
+  height: auto;
+  float: left;
+}
+
+#sobrenos {
+  background-color: #dda42c;
+  width: 100%;
+  height: auto;
+}
+
+#nossaequipe {
+  background:
+    linear-gradient(rgba(49, 83, 194, 0.6), rgba(49, 83, 194, 0.6)),
+    url('membros-cllr.png') center/cover no-repeat;
+  filter: drop-shadow(0px -10px 9px #000000);
+  background-blend-mode: overlay;
+  width: 100%;
+  height: auto;
+}
+
+.nossaequipe {
+  background-color: #00000075;
+  width: 100%;
+  height: auto;
+  padding: 1rem;
+  margin-top: 10rem;
+  margin-bottom: 9rem;
+}
+
+.btn-nossaequipe {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  background-color: rgba(0, 0, 0, 0.46);
+  text-decoration: none;
+  color: #fff;
+  display: inline-block;
+  padding: 6px 15px;
+  font-size: 1rem;
+  transition: color 400ms ease-in, background-color 400ms ease-in;
+  border-radius: 5px;
+}
+
+.btn-nossaequipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(103, 46, 141) 12%, rgb(189, 22, 22) 70%, rgb(189, 132, 52) 95%);
+  opacity: 0;
+  transition: opacity 400ms ease-in-out;
+  border-radius: 5px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.btn-nossaequipe * {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-nossaequipe:hover {
+  color: #fff;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.btn-nossaequipe:hover::before {
+  opacity: 1;
+}
+
+.footer {
+  background-color: #181818;
+  color: #ffffff;
+  text-align: center;
+  font-size: 12px;
+  padding: 15px;
+}
+
+.copyright {
+  font-size: 1rem;
+}
+
+/* For mobile phones: */
+[class*="col-"] {
+  width: 100%;
+}
+
+@media only screen and (min-width: 600px) {
+
+  /* For tablets: */
+  .col-s-1 {
+    width: 8.33%;
+  }
+
+  .col-s-2 {
+    width: 16.66%;
+  }
+
+  .col-s-3 {
+    width: 25%;
+  }
+
+  .col-s-4 {
+    width: 33.33%;
+  }
+
+  .col-s-5 {
+    width: 41.66%;
+  }
+
+  .col-s-6 {
+    width: 50%;
+  }
+
+  .col-s-7 {
+    width: 58.33%;
+  }
+
+  .col-s-8 {
+    width: 66.66%;
+  }
+
+  .col-s-9 {
+    width: 75%;
+  }
+
+  .col-s-10 {
+    width: 83.33%;
+  }
+
+  .col-s-11 {
+    width: 91.66%;
+  }
+
+  .col-s-12 {
+    width: 100%;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+
+  /* For desktop: */
+
+  .mm-desc {
+    font-size: 2rem;
+  }
+
+  .aside {
+    width: 40%;
+  }
+
+  #nossaequipe {
+    background:
+      linear-gradient(rgba(49, 83, 194, 0.6), rgba(49, 83, 194, 0.6)),
+      url('membros.png') center/cover no-repeat;
+    filter: drop-shadow(0px -10px 9px #000000);
+    background-blend-mode: overlay;
+    width: 100%;
+    height: auto;
+  }
+
+  .col-1 {
+    width: 8.33%;
+  }
+
+  .col-2 {
+    width: 16.66%;
+  }
+
+  .col-3 {
+    width: 25%;
+  }
+
+  .col-4 {
+    width: 33.33%;
+  }
+
+  .col-5 {
+    width: 41.66%;
+  }
+
+  .col-6 {
+    width: 50%;
+  }
+
+  .col-7 {
+    width: 58.33%;
+  }
+
+  .col-8 {
+    width: 66.66%;
+  }
+
+  .col-9 {
+    width: 75%;
+  }
+
+  .col-10 {
+    width: 83.33%;
+  }
+
+  .col-11 {
+    width: 91.66%;
+  }
+
+  .col-12 {
+    width: 100%;
+  }
+}
